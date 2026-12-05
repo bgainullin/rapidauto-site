@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapid Auto Parts</title>
+<meta name="description" content="Rapid Auto Parts, Dubai: genuine, OEM, branded aftermarket and used car parts for garages and owners across the UAE, from everyday cars to sports cars, supercars and performance engine builds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a calm, premium company card for a parts business; few words, confident
+   IDEA the paper label on a genuine parts box: part, grade, status, set in tight condensed type
+   PICTURE a generic low supercar in a dark studio, with a parts label pinned to it
+   COLOUR graphite #141518 bands, white ground, racing red #d8261c accent, aluminium grey
+   TYPE Archivo wide 800 for display, Archivo for text
+   LAYOUT laptop: wide dark hero, title top-left, car across the band, label on the car's flank; phone: title, car, buttons */
+:root{color-scheme:light;--bg:#ffffff;--ink:#131417;--mute:#5d6168;--line:#e3e4e7;--soft:#f4f4f5;--g:#141518;--g2:#1d1f23;--gi:#f2f2f3;--gm:#a3a7ae;--red:#d8261c;--red2:#a8170f;--wa:#1faa59}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,68px)}
+h2{font-size:clamp(30px,3.6vw,46px)}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0}
+.lead{font-size:18px;max-width:34em}
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--g) 92%,transparent);backdrop-filter:blur(10px);color:var(--gi);padding:10px max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-stretch:118%;font-weight:800;font-size:18px;letter-spacing:-.01em;white-space:nowrap}
+.brand svg{width:34px;height:34px;flex:none}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--gm);font-size:15px;padding:10px 0}
+.links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:1.5px solid transparent;white-space:nowrap;transition:background .2s,border-color .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.wa:hover{background:#178f4a}
+.btn.ghost{border-color:#4a4d54;color:var(--gi)}
+.btn.ghost:hover{border-color:var(--gi)}
+.btn.sm{min-height:42px;padding:0 16px;font-size:15px}
+.btn:focus-visible,.links a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+/* hero */
+.hero{background:radial-gradient(120% 90% at 70% 10%,#2a2d33 0%,var(--g) 60%);color:var(--gi);padding-bottom:0;overflow:hidden}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero .lead{color:#c9ccd1;margin-top:20px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:14px;font-size:15px;color:#c9ccd1}
+.facts li{display:flex;gap:12px;align-items:baseline;border-top:1px solid #34373d;padding-top:12px}
+.facts b{color:#fff;font-weight:700;min-width:7.5em;white-space:nowrap}
+.stage{position:relative;margin-top:clamp(24px,4vw,48px)}
+.stage svg{display:block;width:100%;height:auto}
+.tag{position:absolute;left:clamp(8px,7%,110px);top:2%;width:min(300px,42%);background:#fbfaf6;color:#151515;border-radius:6px;padding:14px 16px 12px;box-shadow:0 1px 0 #0003,0 14px 30px -12px #000a;font-size:13px;line-height:1.35;transform:rotate(-2deg);animation:pin .9s .3s both cubic-bezier(.2,.8,.2,1)}
+.tag::before{content:"";position:absolute;top:10px;right:12px;width:12px;height:12px;border-radius:50%;background:var(--g);box-shadow:inset 0 0 0 3px #fbfaf6,0 0 0 1px #0002}
+.tag .t{font-stretch:118%;font-weight:800;font-size:15px;letter-spacing:-.01em;border-bottom:2px solid #151515;padding-bottom:6px;margin-bottom:6px}
+.tag dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:0}
+.tag dt{color:#6b6e74}
+.tag dd{margin:0;font-weight:600}
+.tag .ok{color:var(--wa)}
+.tag .bars{height:22px;margin-top:8px;background:repeating-linear-gradient(90deg,#151515 0 2px,transparent 2px 4px,#151515 4px 5px,transparent 5px 8px,#151515 8px 11px,transparent 11px 12px)}
+@keyframes pin{from{transform:translateY(-16px) rotate(-7deg)}to{transform:rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.tag{animation:none}html{scroll-behavior:auto}}
+/* grades */
+.grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);margin-top:40px}
+.grade{border-top:3px solid var(--ink);padding-top:18px}
+.grade .k{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);margin-bottom:14px}
+.grade p{color:var(--mute);margin-top:10px}
+.grade ul{margin:14px 0 0;padding-left:18px;color:var(--ink)}
+.grade li{margin:4px 0}
+.note{margin-top:36px;padding:18px 20px;background:var(--soft);border-radius:10px;display:flex;gap:14px;align-items:flex-start;max-width:52em}
+.note svg{width:26px;height:26px;flex:none;color:var(--red)}
+/* how */
+.how{background:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:22px}
+.steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start}
+.steps .ic{width:56px;height:56px;border-radius:14px;background:var(--g);color:#fff;display:grid;place-items:center}
+.steps .ic svg{width:28px;height:28px}
+.steps p{color:var(--mute);margin-top:4px}
+.phone{background:var(--g);border-radius:34px;padding:12px;max-width:380px;margin-inline:auto;width:100%;box-shadow:0 30px 60px -30px #0008}
+.screen{background:#ece5dd;border-radius:24px;overflow:hidden}
+.bar{background:#1f2c34;color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center;font-size:15px}
+.bar i{width:34px;height:34px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;font-stretch:118%}
+.bar small{display:block;color:#9fb0ba;font-size:13px}
+.msgs{padding:16px 12px 18px;display:grid;gap:8px;font-size:14px;line-height:1.4}
+.m{max-width:84%;padding:8px 11px;border-radius:10px;background:#fff;box-shadow:0 1px 0 #0001}
+.m.me{justify-self:end;background:#d9fdd3}
+.m .s{display:block;text-align:right;color:#7c868c;font-size:11px;margin-top:2px}
+.m .ph{display:block;height:74px;border-radius:6px;margin-bottom:6px;background:linear-gradient(135deg,#8d9399,#4c5257)}
+.m b{font-weight:700}
+.sample{font-size:13px;color:var(--mute);text-align:center;margin-top:12px}
+/* supercar band */
+.super{background:var(--g);color:var(--gi)}
+.super .split{align-items:start}
+.super p{color:#c9ccd1}
+.marques{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.mh{font-size:16px;color:var(--gm);font-weight:700;font-stretch:100%;letter-spacing:0;margin-top:26px}
+.marques span{border:1px solid #3b3e45;border-radius:999px;padding:8px 16px;font-weight:600;white-space:nowrap}
+.marques span.hot{border-color:var(--red);color:#fff;background:color-mix(in srgb,var(--red) 22%,transparent)}
+.list{display:grid;gap:18px;margin-top:8px}
+.list div{border-top:1px solid #34373d;padding-top:16px}
+.list h3{color:#fff}
+.list p{margin-top:6px}
+/* who */
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);margin-top:36px}
+.who div{background:var(--soft);border-radius:14px;padding:24px}
+.who svg{width:40px;height:40px;color:var(--red);margin-bottom:14px}
+.who p{color:var(--mute);margin-top:8px}
+/* builds */
+.builds{background:var(--soft)}
+.builds .split{align-items:start}
+.bpts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.bpts div{border-top:3px solid var(--ink);padding-top:14px}
+.bpts p{color:var(--mute);margin-top:6px}
+.plat{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.plat span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:600;font-size:15px;white-space:nowrap}
+.sheet{background:#fff;border-radius:14px;padding:22px;box-shadow:0 1px 0 #0001,0 24px 40px -28px #0006;transform:rotate(1deg)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.sh b{font-stretch:118%;font-weight:800;font-size:20px}
+.sh span{color:var(--mute);font-size:14px}
+.sheet table{width:100%;border-collapse:collapse;font-size:15px;margin-top:4px}
+.sheet th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:10px 8px 6px 0}
+.sheet td{padding:10px 8px 10px 0;border-bottom:1px solid var(--line)}
+.sheet tr:last-child td{border-bottom:0}
+.sheet td:nth-child(2),.sheet td:nth-child(3){white-space:nowrap}
+.sheet .ok{color:var(--wa);font-weight:700}
+.sheet .wt{color:#b26a00;font-weight:700}
+@media (prefers-reduced-motion:reduce){.sheet{transform:none}}
+/* everyday */
+.every{border-bottom:1px solid var(--line)}
+.common{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+.common li{display:flex;gap:10px;align-items:baseline}
+.common li::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--red);transform:translateY(-1px)}
+.groups{display:grid;gap:0}
+.grp{border-top:1px solid var(--line);padding:18px 0}
+.grp:first-child{border-top:3px solid var(--ink)}
+.gh{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.str{font-size:13px;font-weight:700;color:var(--red2);background:color-mix(in srgb,var(--red) 10%,#fff);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.grp p{color:var(--mute);margin-top:6px}
+/* contact */
+.contact{background:var(--red);color:#fff}
+.contact .split{align-items:start}
+.contact .lead{color:#ffe3e0;margin-top:16px}
+.card{background:#fff;color:var(--ink);border-radius:16px;padding:clamp(20px,3vw,32px);display:grid;gap:18px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.row:last-of-type{border-bottom:0;padding-bottom:0}
+.row span{color:var(--mute)}
+.row a{font-weight:700}
+.contact .btn.light{background:#fff;color:var(--red2)}
+.contact .btn.light:hover{background:#ffe9e7}
+footer{background:var(--g);color:var(--gm);font-size:14px}
+footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer .band{padding-block:28px}
+@media(max-width:900px){.hero .top,.split{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.grades,.who{grid-template-columns:minmax(0,1fr)}.grades{gap:28px}}
+@media(max-width:700px){.links{display:none}.nav .wrap{flex-wrap:nowrap;gap:12px}.nav .btn{margin-left:auto}.brand{font-size:16px}}
+@media(max-width:600px){.bpts{grid-template-columns:minmax(0,1fr)}.sheet{transform:none;padding:16px}.sheet table{font-size:14px}.common{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.tag{position:relative;left:auto;top:auto;width:auto;max-width:320px;margin:0 auto -8px;transform:none;animation:none}.row{grid-template-columns:minmax(0,1fr);gap:2px}.cta .btn{flex:1 1 100%;justify-content:center}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></symbol>
+</svg>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Rapid Auto Parts, home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#d8261c"/><path d="M9 27 L18 13 H31 L22 27 Z" fill="#fff"/><path d="M13 31 H24" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+      Rapid Auto Parts
+    </a>
+    <div class="links">
+      <a href="#everyday">Everyday cars</a>
+      <a href="#supercars">Supercars</a>
+      <a href="#builds">Performance builds</a>
+      <a href="#how">How it works</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn wa sm" href="https://wa.me/971543536514?text=Hi%20Rapid%20Auto%20Parts%2C%20I%20need%20a%20part." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp us</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Car parts sourced fast, from Dubai to your garage</h1>
+        <p class="lead">Send a VIN and the part you need on WhatsApp. We find it, tell you exactly what you are getting, and deliver it across the UAE. From the family car to sports cars, supercars and full engine builds.</p>
+        <div class="cta">
+          <a class="btn wa" href="https://wa.me/971543536514?text=Hi%20Rapid%20Auto%20Parts%2C%20I%20need%20a%20part.%20VIN%3A%20" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Send a request</a>
+          <a class="btn ghost" href="#how">How it works</a>
+        </div>
+      </div>
+      <ul class="facts">
+        <li><b>Open daily</b>09:00 to 19:00, Sundays included</li>
+        <li><b>Grades</b>Genuine, OEM, branded aftermarket, used</li>
+        <li><b>Delivery</b>To garages and homes across the UAE</li>
+        <li><b>Based in</b>Naif, Deira, Dubai</li>
+      </ul>
+    </div>
+
+    <div class="stage">
+      <div class="tag" aria-label="Example parts label">
+        <div class="t">Brake discs, front pair</div>
+        <dl>
+          <dt>Grade</dt><dd>Genuine, or Brembo</dd>
+          <dt>Fit</dt><dd>Checked against VIN</dd>
+          <dt>Status</dt><dd class="ok">In stock in Dubai</dd>
+          <dt>Delivery</dt><dd>To your garage</dd>
+        </dl>
+        <div class="bars" aria-hidden="true"></div>
+      </div>
+      <svg id="car" viewBox="0 60 1000 340" role="img" aria-label="Illustration of a low sports car in a studio">
+        <defs>
+          <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef3a2f"/><stop offset=".55" stop-color="#c41d14"/><stop offset="1" stop-color="#7d0f0a"/></linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b6470"/><stop offset="1" stop-color="#15181c"/></linearGradient>
+          <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26292e"/><stop offset="1" stop-color="#141518"/></linearGradient>
+          <radialGradient id="shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+          <linearGradient id="streak" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <g id="wheel">
+            <circle r="62" fill="#0b0c0e"/>
+            <circle r="60" fill="none" stroke="#24272c" stroke-width="3"/>
+            <circle r="46" fill="#2c3036"/>
+            <circle r="34" fill="#80868e"/>
+            <circle r="34" fill="none" stroke="#5a6068" stroke-width="5" stroke-dasharray="3 5"/>
+            <path d="M-14 -40 A42 42 0 0 1 22 -36 L16 -24 A28 28 0 0 0 -8 -27 Z" fill="#e7c21a"/>
+            <g id="spokes" fill="#c4c8cd"></g>
+            <circle r="9" fill="#d5d8dc"/>
+            <circle r="4" fill="#3a3e44"/>
+          </g>
+        </defs>
+        <rect y="60" width="1000" height="340" fill="none"/>
+        <g id="streaks"></g>
+        <rect y="318" width="1000" height="82" fill="url(#floor)"/>
+        <ellipse cx="500" cy="352" rx="420" ry="24" fill="url(#shadow)"/>
+        <!-- body -->
+        <path d="M118 300 Q112 262 140 250 L330 224 Q400 166 520 160 Q600 158 650 196 L840 236 Q884 246 892 276 L894 300 Q894 314 878 314 L812 314 A72 72 0 0 0 668 314 L330 314 A72 72 0 0 0 186 314 L132 314 Q118 314 118 300 Z" fill="url(#body)"/>
+        <!-- shadow plane along sill -->
+        <path d="M132 314 L186 314 A72 72 0 0 1 330 314 L668 314 A72 72 0 0 1 812 314 L878 314 Q894 314 894 300 L893 290 L812 290 Q740 230 668 290 L330 290 Q258 232 186 290 L122 290 Q120 304 132 314 Z" fill="#000" opacity=".28"/>
+        <!-- light edge -->
+        <path d="M150 250 L330 226 Q400 170 520 164 Q598 162 646 199 L838 239" fill="none" stroke="#ff8a7f" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+        <!-- glass -->
+        <path d="M352 222 Q410 180 518 174 Q584 172 624 200 L596 214 Q520 212 432 220 Z" fill="url(#glass)"/>
+        <path d="M478 176 L470 218" stroke="#7d0f0a" stroke-width="5"/>
+        <!-- intake and door line -->
+        <path d="M352 262 L462 250 Q470 250 466 258 L446 288 L346 290 Q338 290 340 282 Z" fill="#17191c"/>
+        <path d="M352 262 L462 250" stroke="#ff8a7f" stroke-width="1.5" opacity=".6"/>
+        <path d="M470 222 Q492 260 486 300" fill="none" stroke="#7d0f0a" stroke-width="2"/>
+        <!-- lights -->
+        <path d="M842 246 Q872 252 884 266 L850 262 Z" fill="#f4f6f8"/>
+        <path d="M128 262 L152 256 L150 270 L126 272 Z" fill="#ff4b3e"/>
+        <!-- mirror -->
+        <path d="M618 206 L644 202 Q652 204 648 212 L626 216 Z" fill="#a8150e"/>
+        <use href="#wheel" x="258" y="314"/>
+        <use href="#wheel" x="740" y="314"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="band every" id="everyday">
+  <div class="wrap split">
+    <div>
+      <h2>Parts for the cars people drive every day</h2>
+      <p class="lead" style="margin-top:16px;color:var(--mute)">Most of what we supply keeps ordinary cars on the road: service parts, repairs after a breakdown, body parts after a knock. One WhatsApp message, clear options, and prices that make sense for the car.</p>
+      <ul class="common">
+        <li>Filters, belts and service kits</li><li>Brakes and suspension</li><li>Cooling and air conditioning</li><li>Sensors, modules and electrics</li><li>Lights, mirrors and body panels</li><li>Engine and gearbox parts</li>
+      </ul>
+    </div>
+    <div class="groups">
+      <div class="grp"><div class="gh"><h3>European</h3><span class="str">A strength</span></div><p>Mercedes-Benz, BMW, Audi, Volkswagen, Porsche, Range Rover, Land Rover, Volvo, MINI</p></div>
+      <div class="grp"><div class="gh"><h3>American</h3><span class="str">A strength</span></div><p>Ford, Chevrolet, GMC, Cadillac, Jeep, Dodge, Chrysler, Lincoln</p></div>
+      <div class="grp"><div class="gh"><h3>Japanese and Korean</h3></div><p>Toyota, Lexus, Nissan, Infiniti, Mitsubishi, Honda, Mazda, Hyundai, Kia</p></div>
+      <div class="grp"><div class="gh"><h3>Other makes</h3></div><p>Ask us. If it is on UAE roads, we can usually find the part.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band super" id="supercars">
+  <div class="wrap split">
+    <div>
+      <h2>Supercars and sports cars, without the guesswork</h2>
+      <p class="lead" style="margin-top:16px">Parts for these cars are expensive, slow to arrive and easy to get wrong. We check every part number against the VIN, compare sources in the UAE and abroad, and tell you plainly what each option is.</p>
+      <h3 class="mh">Supercars</h3>
+      <div class="marques" aria-label="Supercars">
+        <span class="hot">Ferrari</span><span class="hot">Lamborghini</span><span class="hot">McLaren</span><span>Bentley</span><span>Rolls-Royce</span><span>Aston Martin</span>
+      </div>
+      <h3 class="mh">Sports cars</h3>
+      <div class="marques" aria-label="Sports cars">
+        <span class="hot">Porsche</span><span>Mercedes-AMG</span><span>BMW M</span><span>Audi RS</span><span>Corvette</span><span>Mustang</span><span>Camaro</span><span>Dodge SRT</span>
+      </div>
+    </div>
+    <div class="list">
+      <div><h3>Checked against the VIN</h3><p>Model years and options change parts mid-series. We confirm the exact number before anything is ordered.</p></div>
+      <div><h3>Sources beyond the dealer</h3><p>When the dealer's lead time is weeks, we look for the same part with importers and trusted specialists in Europe, the US and Japan.</p></div>
+      <div><h3>Honest about lead times</h3><p>If a part is coming from abroad, you know before you confirm, not after.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band builds" id="builds">
+  <div class="wrap split">
+    <div>
+      <h2>Performance builds, sourced part by part</h2>
+      <p class="lead" style="margin-top:16px;color:var(--mute)">We help owners and tuners put whole builds together, such as a performance engine for a Nissan Skyline or a Mitsubishi Evo. Send us the build list and we source every line: genuine parts where the factory part is best, proven performance brands where it counts.</p>
+      <div class="bpts">
+        <div><h3>The whole list, not one part at a time</h3><p>Internals, gaskets, bearings, fuel, cooling and the small hardware that stalls a build when it is missing.</p></div>
+        <div><h3>Planned around lead times</h3><p>Parts from Japan, Europe and the US are ordered early, so the engine is not waiting on one bolt kit.</p></div>
+      </div>
+      <div class="plat" aria-label="Platforms">
+        <span>Nissan Skyline</span><span>Mitsubishi Evo</span><span>Toyota Supra</span><span>Nissan GT-R</span><span>Subaru WRX STI</span><span>Your platform</span>
+      </div>
+    </div>
+    <div>
+      <div class="sheet" aria-label="Example build sheet">
+        <div class="sh"><b>Build sheet</b><span>Engine rebuild, performance spec</span></div>
+        <table>
+          <thead><tr><th>Part</th><th>Grade</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Forged pistons and rods</td><td>Performance</td><td class="ok">Sourced</td></tr>
+            <tr><td>Main and rod bearings</td><td>Genuine</td><td class="ok">Sourced</td></tr>
+            <tr><td>Multi-layer head gasket</td><td>Performance</td><td class="ok">Sourced</td></tr>
+            <tr><td>Head and main studs</td><td>Performance</td><td class="wt">From abroad</td></tr>
+            <tr><td>Turbocharger</td><td>Performance</td><td class="wt">Quoting</td></tr>
+            <tr><td>Injectors and fuel pump</td><td>Performance</td><td class="wt">Quoting</td></tr>
+            <tr><td>Oil and water pumps</td><td>Genuine</td><td class="ok">Sourced</td></tr>
+            <tr><td>Full gasket and seal set</td><td>Genuine</td><td class="ok">Sourced</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sample">Example build sheet</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="parts">
+  <div class="wrap">
+    <h2>Every quote says exactly what the part is</h2>
+    <p class="lead" style="margin-top:16px;color:var(--mute)">We work with dealers, importers, used-part specialists and trusted suppliers abroad. You choose the grade that suits the car and the budget; we never blur the difference.</p>
+    <div class="grades">
+      <div class="grade">
+        <span class="k">Genuine</span>
+        <h3>From the carmaker</h3>
+        <p>Original parts in the manufacturer's box, sourced in the UAE or ordered from abroad when local stock runs out.</p>
+        <ul><li>Best for warranty work and newer cars</li><li>Lead time stated before you confirm</li></ul>
+      </div>
+      <div class="grade">
+        <span class="k">OEM and branded</span>
+        <h3>Known makers, fair prices</h3>
+        <p>Parts from the companies that supply the factories, and from established brands such as Brembo, Bosch, Lemförder and TRW.</p>
+        <ul><li>One or two good options, not a long list</li><li>Brand and origin named on the quote</li></ul>
+      </div>
+      <div class="grade">
+        <span class="k">Used</span>
+        <h3>When it makes sense</h3>
+        <p>Body panels, lights, modules and other parts from the UAE's used-part yards, for older cars or hard-to-find items.</p>
+        <ul><li>Inspected by our technician before you confirm</li><li>Days to check stated up front</li></ul>
+      </div>
+    </div>
+    <div class="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+      <p>Seals, gaskets, brake pads and discs are only ever supplied new.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band how" id="how">
+  <div class="wrap split">
+    <div>
+      <h2>Three messages from request to delivery</h2>
+      <ol class="steps">
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4Z"/><path d="M8 9h8M8 12h5" stroke-linecap="round"/></svg></span>
+          <div><h3>Send the VIN and what you need</h3><p>A photo of the registration card and the part names are enough. A photo of the old part helps. No part numbers needed.</p></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/><path d="M8 10.5h5"/></svg></span>
+          <div><h3>Get clear options</h3><p>We find the right part number and come back with prices, grades and how soon each option can reach you.</p></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8" fill="currentColor"/><circle cx="17" cy="17.5" r="1.8" fill="currentColor"/></svg></span>
+          <div><h3>Confirm and receive</h3><p>Reply with your choice. We collect the part, check it and deliver it to your garage or home.</p></div></li>
+      </ol>
+    </div>
+    <div>
+      <div class="phone" aria-label="Example WhatsApp conversation">
+        <div class="screen">
+          <div class="bar"><i>RA</i><div>Rapid Auto Parts<small>online</small></div></div>
+          <div class="msgs">
+            <div class="m me"><span class="ph" aria-hidden="true"></span>VIN attached. Front brake discs and pads, please.<span class="s">10:02</span></div>
+            <div class="m">Thanks, checking now.<span class="s">10:03</span></div>
+            <div class="m"><b>Front discs and pads</b><br>Genuine: in stock, today<br>Brembo: in stock, today<br>Prices in the quote below.<span class="s">10:41</span></div>
+            <div class="m me">Brembo please. Deliver to the garage.<span class="s">10:44</span></div>
+            <div class="m">Confirmed. On its way this afternoon.<span class="s">10:45</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="sample">Example conversation</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="who">
+  <div class="wrap">
+    <h2>Who we work with</h2>
+    <div class="who">
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 10 12 4l9 6v10H3z"/><path d="M8 20v-6h8v6"/></svg>
+        <h3>Garages, workshops and tuners</h3>
+        <p>One WhatsApp contact for every make on your ramps, from daily drivers to supercars, with fast answers so the car does not wait.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 15l2-6h14l2 6v4H3z"/><circle cx="7.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="16.5" cy="15.5" r="1.3" fill="currentColor"/></svg>
+        <h3>Car owners</h3>
+        <p>Buying for your own car or for your mechanic? Send the VIN and we will find the right part.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>
+        <h3>Buyers outside the UAE</h3>
+        <p>Need parts shipped elsewhere in the region? Ask us and we will tell you what is possible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap split">
+    <div>
+      <h2>Need a part? Message us</h2>
+      <p class="lead">The fastest way to reach us is WhatsApp. Send the VIN and the parts you need, and we will reply with options.</p>
+      <div class="cta"><a class="btn light" href="https://wa.me/971543536514?text=Hi%20Rapid%20Auto%20Parts%2C%20I%20need%20a%20part.%20VIN%3A%20" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Chat on WhatsApp</a></div>
+    </div>
+    <div class="card">
+      <div class="row"><span>WhatsApp</span><a href="https://wa.me/971543536514" target="_blank" rel="noopener">+971 54 353 6514</a></div>
+      <div class="row"><span>Hours</span><div>Every day, 09:00 to 19:00</div></div>
+      <div class="row"><span>Office</span><div>Unit F101, Belshalat Building<br>Naif, Deira, Dubai, UAE</div></div>
+      <div class="row"><span>Map</span><a href="https://www.google.com/maps/search/?api=1&query=Belshalat%20Building%20Naif%20Deira%20Dubai" target="_blank" rel="noopener">Open in Google Maps</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="band"><div class="wrap">
+    <span>Rapid Auto Parts is a trading name of Rapidauto Trading L.L.C., Dubai, UAE.</span>
+    <span>Make names are used only to describe the vehicles we supply parts for.</span>
+  </div></div>
+</footer>
+
+<script>
+{
+  const spokes = document.getElementById('spokes');
+  if (spokes) {
+    spokes.innerHTML = Array.from({length:10}, (_, i) =>
+      `<path d="M-3 -10 L-6 -44 L6 -44 L3 -10 Z" transform="rotate(${i*36})"/>`).join('');
+  }
+  const st = document.getElementById('streaks');
+  if (st) {
+    let s = 7;
+    const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+    st.innerHTML = Array.from({length:14}, () => {
+      const y = 80 + rnd() * 210, w = 160 + rnd() * 420, x = rnd() * (1000 - w);
+      return `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${(1 + rnd() * 2).toFixed(1)}" fill="url(#streak)"/>`;
+    }).join('');
+  }
+}
+</script>
+</body>
+</html>
